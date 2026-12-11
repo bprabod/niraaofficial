@@ -430,10 +430,39 @@ body[data-theme="dark"] .dots a{background:#393940;border-color:#aaa}
   body[data-theme="dark"] .hamb{background:#303036;border-color:#5b5b65}
   body[data-theme="dark"] .hamb[aria-expanded="true"]{background:#414149}
 }
+
+/* Refined light/dark switch control */
+.theme-toggle{
+  position:relative;
+  width:68px;height:36px;flex:0 0 68px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 9px;border:1px solid #d2d2d2;border-radius:999px;
+  background:#e9e9e9;color:#555;box-shadow:inset 0 1px 3px #00000012;
+  font-size:15px;line-height:1;cursor:pointer;
+  transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.theme-toggle .theme-sun,.theme-toggle .theme-moon{position:relative;z-index:1;line-height:1}
+.theme-toggle .theme-knob{
+  position:absolute;left:3px;top:3px;width:28px;height:28px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 5px #0000002b;
+  transition:transform .25s ease,background .25s ease;
+}
+.theme-toggle:hover{transform:none;background:#dedede;box-shadow:inset 0 1px 3px #00000012}
+.theme-toggle:focus-visible{outline:2px solid #777;outline-offset:3px}
+body[data-theme="dark"] .theme-toggle{
+  background:#3b3b42;border-color:#62626b;color:#e9e9ed;
+}
+body[data-theme="dark"] .theme-toggle .theme-knob{
+  transform:translateX(32px);background:#f5f5f5;
+}
+body[data-theme="dark"] .theme-toggle:hover{background:#45454d}
+@media(max-width:760px){.theme-toggle{width:62px;height:34px;flex-basis:62px;padding:0 8px}.theme-toggle .theme-knob{width:26px;height:26px}.theme-toggle .theme-knob{top:3px;left:3px}body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(28px)}}
+@media(max-width:380px){.theme-toggle{width:58px;height:32px;flex-basis:58px}.theme-toggle .theme-knob{width:24px;height:24px}body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(26px)}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home"><img src="https://unavatar.io/youtube/UCRtU6qVhphgqwX0s4flsFdQ" alt="NIRAA channel logo" onerror="this.style.display='none'"><span>NIRAA<small>PC & MOBILE GAMING</small></span></a><nav class="menu" id="mainMenu" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#latest">Videos</a><a href="#games">Games</a><a href="#setup">PC Setup</a><a href="#community">Community</a></nav><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button><a class="subbtn" href="https://www.youtube.com/@NIRAA?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a><button class="hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home"><img src="https://unavatar.io/youtube/UCRtU6qVhphgqwX0s4flsFdQ" alt="NIRAA channel logo" onerror="this.style.display='none'"><span>NIRAA<small>PC & MOBILE GAMING</small></span></a><nav class="menu" id="mainMenu" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#latest">Videos</a><a href="#games">Games</a><a href="#setup">PC Setup</a><a href="#community">Community</a></nav><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-knob" aria-hidden="true"></span><span class="theme-moon" aria-hidden="true">☾</span></button><a class="subbtn" href="https://www.youtube.com/@NIRAA?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a><button class="hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button></div></div></header>
 <nav class="dots" aria-label="Section navigation"><a href="#home" aria-label="Home" class="active"></a><a href="#about" aria-label="About"></a><a href="#latest" aria-label="Latest videos"></a><a href="#games" aria-label="Games"></a><a href="#setup" aria-label="PC setup"></a><a href="#community" aria-label="Community"></a></nav>
 <main>
 <section class="hero" id="home"><div class="clouds"></div><div class="hero-content"><div class="eyebrow">HEY THERE!</div><h1>I'M NIRAA</h1><p>Sinhala PC & Mobile Gameplays<br>Videos, live streams and more.</p><a class="btn" href="#latest">Explore latest videos ↓</a></div><div class="hero-avatar"><img src="https://unavatar.io/youtube/UCRtU6qVhphgqwX0s4flsFdQ" alt="NIRAA official YouTube channel logo" onerror="this.parentElement.style.display='none'"></div><div class="copyright">© <span class="year"></span> NIRAA.<br>All Rights Reserved.</div><div class="socials"><a href="https://www.youtube.com/@NIRAA" aria-label="YouTube" target="_blank" rel="noopener">▶</a><a href="https://www.instagram.com/official_niraa/" aria-label="Instagram" target="_blank" rel="noopener">◎</a><a href="https://www.tiktok.com/@officialniraa" aria-label="TikTok" target="_blank" rel="noopener">♪</a></div></section>
@@ -463,7 +492,7 @@ body[data-theme="dark"] .dots a{background:#393940;border-color:#aaa}
 const themeToggle=document.getElementById('themeToggle');
 const savedTheme=localStorage.getItem('niraa-theme');
 if(savedTheme==='dark')document.body.setAttribute('data-theme','dark');
-function updateThemeButton(){const dark=document.body.getAttribute('data-theme')==='dark';themeToggle.textContent=dark?'☀':'☾';themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.title=dark?'Switch to light mode':'Switch to dark mode';}
+function updateThemeButton(){const dark=document.body.getAttribute('data-theme')==='dark';themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');themeToggle.title=dark?'Switch to light mode':'Switch to dark mode';themeToggle.setAttribute('aria-pressed',String(dark));}
 updateThemeButton();
 themeToggle.addEventListener('click',()=>{const dark=document.body.getAttribute('data-theme')==='dark';if(dark){document.body.removeAttribute('data-theme');localStorage.setItem('niraa-theme','light')}else{document.body.setAttribute('data-theme','dark');localStorage.setItem('niraa-theme','dark')}updateThemeButton();});
 document.querySelectorAll('.year').forEach(el=>el.textContent=new Date().getFullYear());
