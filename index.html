@@ -707,6 +707,64 @@ body[data-theme="dark"] .theme-toggle:hover{background:#45454d}
   .hero h1{font-size:clamp(34px,9.5vw,48px)}
 }
 
+
+/* Mobile navigation + theme switch refinement */
+@media(max-width:760px){
+  header{height:66px}
+  html{scroll-padding-top:66px}
+  header .wrap{width:calc(100% - 24px)}
+  .nav{min-width:0;gap:8px}
+  .brand{font-size:23px;letter-spacing:-1.2px;gap:7px;white-space:nowrap}
+  .brand img{width:34px;height:34px}
+  .brand small{font-size:7px;margin-top:5px;letter-spacing:.03em}
+  .navright{gap:8px;flex:0 0 auto}
+  .subbtn{min-height:34px;padding:8px 11px;font-size:10px;gap:5px;white-space:nowrap}
+  .theme-toggle{
+    position:relative;width:56px;height:32px;flex:0 0 56px;padding:0;
+    display:block;border-radius:999px;border:1px solid #bcbcc2;
+    background:#ededed;color:#222;overflow:hidden;transform:none;
+  }
+  .theme-toggle:hover{transform:none;background:#e5e5e5}
+  .theme-toggle .theme-sun,.theme-toggle .theme-moon{
+    position:absolute;top:50%;transform:translateY(-50%);
+    z-index:1;font-size:14px;line-height:1;pointer-events:none
+  }
+  .theme-toggle .theme-sun{left:7px}
+  .theme-toggle .theme-moon{right:7px}
+  .theme-toggle .theme-knob{
+    position:absolute;left:3px;top:3px;width:24px;height:24px;
+    border-radius:50%;background:#fff;box-shadow:0 1px 4px #0003;
+    transform:translateX(0);transition:transform .22s ease;z-index:2;
+  }
+  body[data-theme="dark"] .theme-toggle{background:#34343a;border-color:#626269;color:#fff}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(24px);background:#f5f5f5}
+  .hamb{width:36px;height:36px;flex:0 0 36px;padding:7px;gap:4px;border-radius:9px}
+  .hamb span{width:22px;height:2.5px;border-radius:4px}
+  .menu{
+    position:absolute;top:61px;right:12px;left:auto;
+    width:min(270px,calc(100vw - 24px));min-width:0;
+    padding:8px;border:1px solid #e4e4e4;border-radius:14px;
+    box-shadow:0 14px 38px #0002;gap:2px;z-index:60;
+  }
+  .menu a{padding:12px 13px;font-size:13px;border-radius:9px}
+  .menu a.active{background:#ededed}
+  body[data-theme="dark"] .menu{border-color:#3a3a3a;box-shadow:0 14px 38px #0009}
+  body[data-theme="dark"] .menu a.active{background:#333}
+}
+@media(max-width:390px){
+  header .wrap{width:calc(100% - 18px)}
+  .navright{gap:6px}
+  .brand{font-size:20px;gap:5px}
+  .brand img{width:30px;height:30px}
+  .brand small{font-size:6px}
+  .subbtn{padding:7px 8px;font-size:9px}
+  .theme-toggle{width:52px;flex-basis:52px;height:30px}
+  .theme-toggle .theme-knob{width:22px;height:22px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(22px)}
+  .hamb{width:33px;height:34px;flex-basis:33px;padding:6px}
+  .hamb span{width:21px}
+}
+
 </style>
 </head>
 <body>
