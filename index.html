@@ -188,7 +188,7 @@ body{font-family:Inter,"Noto Sans Sinhala",Arial,sans-serif;font-weight:400}
 .latest-playlists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:960px;margin:0 auto}
 .latest-playlist{display:block;min-width:0;overflow:hidden;border:1px solid #ffffff30;border-radius:13px;background:#171717;color:#fff;transition:transform .2s ease,border-color .2s ease}
 .latest-playlist:hover{transform:translateY(-4px);border-color:#aaa}
-.playlist-thumb{height:142px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.playlist-thumb{width:100%;aspect-ratio:16/9;height:auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;background:#080808}
 .playlist-thumb>span{font:700 clamp(23px,3vw,38px) "Space Grotesk",sans-serif;letter-spacing:-1.5px}
 .playlist-thumb>small{font:600 10px "Space Grotesk",sans-serif;letter-spacing:.16em;margin-top:5px}
 .gta-thumb{background:radial-gradient(ellipse at 75% 25%,#777 0,transparent 36%),linear-gradient(135deg,#363636,#111)}
@@ -200,8 +200,8 @@ body{font-family:Inter,"Noto Sans Sinhala",Arial,sans-serif;font-weight:400}
 .latest-playlist-info>small{font:600 9px "Space Grotesk",sans-serif;letter-spacing:.12em;color:#bdbdbd}
 .latest-playlist-info strong{font:600 16px "Space Grotesk","Noto Sans Sinhala",sans-serif;line-height:1.35}
 .latest-playlist-info>span{font:400 11px Inter,"Noto Sans Sinhala",sans-serif;color:#c5c5c5}
-@media(max-width:700px){.latest-playlists{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.playlist-thumb{height:118px}}
-@media(max-width:440px){.latest-playlists{grid-template-columns:1fr;max-width:360px}.playlist-thumb{height:150px}}
+@media(max-width:700px){.latest-playlists{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:440px){.latest-playlists{grid-template-columns:1fr;max-width:360px}}
 
 </style>
 </head>
