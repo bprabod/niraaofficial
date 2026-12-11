@@ -400,6 +400,36 @@ body[data-theme="dark"] .menu a{color:#ededf0}
 body[data-theme="dark"] .menu a:hover,body[data-theme="dark"] .menu a.active{background:#3a3a42;color:#fff}
 body[data-theme="dark"] .theme-toggle{background:#303036;border-color:#606069;color:#fff}
 body[data-theme="dark"] .dots a{background:#393940;border-color:#aaa}
+
+/* Navigation panel polish: keep desktop tabs clean; style only the mobile drawer */
+@media(min-width:761px){
+  body[data-theme="dark"] .menu{background:transparent;border:0;border-radius:0;box-shadow:none}
+  body[data-theme="dark"] .menu a{color:#d7d7dc}
+  body[data-theme="dark"] .menu a:hover,body[data-theme="dark"] .menu a.active{background:transparent;color:#fff}
+  body[data-theme="dark"] .menu a::after{background:#f2f2f4}
+}
+@media(max-width:760px){
+  body[data-theme="dark"] .menu{
+    background:#2b2b31;
+    border:1px solid #505058;
+    border-radius:15px;
+    box-shadow:0 16px 38px #0008;
+    padding:9px;
+    gap:4px;
+  }
+  body[data-theme="dark"] .menu a{
+    color:#e5e5e9;
+    border-radius:9px;
+    padding:13px 14px;
+  }
+  body[data-theme="dark"] .menu a:hover,
+  body[data-theme="dark"] .menu a.active{
+    background:#414149;
+    color:#fff;
+  }
+  body[data-theme="dark"] .hamb{background:#303036;border-color:#5b5b65}
+  body[data-theme="dark"] .hamb[aria-expanded="true"]{background:#414149}
+}
 </style>
 </head>
 <body>
