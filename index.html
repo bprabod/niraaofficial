@@ -554,6 +554,90 @@ body[data-theme="dark"] .theme-toggle:hover{background:#45454d}
   .hero h1{font-size:40px}
 }
 
+
+/* Final mobile scale + overflow corrections */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  .wrap{width:calc(100% - 28px);max-width:100%}
+  header{height:68px}
+  html{scroll-padding-top:68px}
+  .nav{width:calc(100% - 24px);gap:6px;min-width:0}
+  .brand{min-width:0;flex:1 1 auto;gap:6px;font-size:clamp(19px,5.3vw,25px);letter-spacing:-1px}
+  .brand img{width:clamp(29px,8vw,34px);height:clamp(29px,8vw,34px)}
+  .brand>span{min-width:0;white-space:nowrap}
+  .brand small{font-size:7px;line-height:1.1;margin-top:5px}
+  .navright{flex:0 0 auto;gap:6px;min-width:0}
+  .theme-toggle{width:42px;height:34px;flex:0 0 42px;padding:0 5px}
+  .theme-toggle .theme-sun,.theme-toggle .theme-moon{width:13px;height:13px;flex:0 0 13px;font-size:12px}
+  .theme-toggle .theme-knob{width:26px;height:26px;left:3px;top:3px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(10px)}
+  .subbtn{min-height:34px;padding:8px 9px;font-size:9px;gap:4px;white-space:nowrap}
+  .hamb{width:32px;height:34px;flex:0 0 32px;padding:6px;gap:5px}
+  .hamb span{width:20px;height:2px}
+  .menu{top:calc(100% + 6px);right:0;left:auto;width:min(280px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+  .hero{height:auto;min-height:calc(100svh - 68px);padding:38px 14px 28px;gap:0}
+  .hero-avatar{width:clamp(100px,29vw,132px);height:clamp(100px,29vw,132px);margin:0 auto 16px}
+  .hero-content{width:100%;max-width:560px;margin:0}
+  .hero h1{font-size:clamp(40px,11vw,62px);letter-spacing:-1.5px;line-height:1.02}
+  .hero p{font-size:clamp(13px,3.6vw,15px);line-height:1.55}
+  .hero .btn{max-width:100%;padding:10px 14px;font-size:10px}
+  .hero:before{font-size:clamp(44px,12vw,88px);white-space:normal;overflow-wrap:anywhere;padding:0 14px}
+  .copyright{position:static;order:3;margin-top:20px;text-align:center;font-size:9px}
+  .socials{position:static;order:4;justify-content:center;margin-top:11px;gap:7px}
+  .socials a{width:32px;height:32px}
+  .section{padding:50px 0}
+  .section-head{width:100%;padding:0;margin-bottom:22px}
+  .section h2{font-size:clamp(27px,7.5vw,39px);line-height:1.1;letter-spacing:-1px}
+  .lead{font-size:13px;line-height:1.65}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat{min-width:0;padding:13px 5px}
+  .stat strong{font-size:clamp(17px,5.5vw,23px);overflow-wrap:anywhere}
+  .stat span{font-size:clamp(7px,2vw,9px);letter-spacing:0}
+  .video-layout,.video-list,.latest-playlists,.setup-grid,.social-grid{min-width:0;max-width:100%}
+  .video-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .video-list{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .latest-playlists{grid-template-columns:minmax(0,1fr)}
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .game-card{min-width:0;padding:13px;min-height:112px}
+  .game-card strong{font-size:clamp(15px,4.2vw,19px);overflow-wrap:anywhere}
+  .setup-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+  .spec{min-width:0;display:flex;flex-direction:row;align-items:flex-start;gap:8px;padding:12px}
+  .spec span{flex:0 0 34%;font-size:10px}
+  .spec strong{flex:1 1 auto;max-width:66%;font-size:10px;text-align:right;overflow-wrap:anywhere}
+  .social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .social-card{min-width:0;min-height:108px;padding:12px 7px;font-size:12px}
+  .foot{gap:9px}
+  .footlinks{flex-wrap:wrap;justify-content:center;gap:8px 13px}
+  .dots{right:4px;gap:7px}
+  .dots a{width:6px;height:6px}
+}
+@media(max-width:390px){
+  .wrap{width:calc(100% - 24px)}
+  .nav{width:calc(100% - 20px)}
+  .brand{font-size:19px;gap:5px}
+  .brand img{width:28px;height:28px}
+  .brand small{font-size:6px}
+  .navright{gap:4px}
+  .theme-toggle{width:38px;height:32px;flex-basis:38px}
+  .theme-toggle .theme-knob{width:24px;height:24px;top:3px;left:3px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(8px)}
+  .subbtn{padding:7px 7px;font-size:8px}
+  .hamb{width:29px;height:32px;flex-basis:29px;padding:5px}
+  .hero{padding-left:12px;padding-right:12px}
+  .stat span{font-size:7px}
+}
+@media(max-width:340px){
+  .brand small{display:none}
+  .brand{font-size:18px}
+  .brand img{width:26px;height:26px}
+  .theme-toggle{width:34px;flex-basis:34px}
+  .theme-toggle .theme-knob{width:22px;height:22px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(6px)}
+  .subbtn{font-size:7px;padding:7px 5px}
+  .hamb{width:27px;flex-basis:27px}
+  .game-card{padding:10px}
+}
+
 </style>
 </head>
 <body>
