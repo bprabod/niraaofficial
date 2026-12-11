@@ -1,0 +1,71 @@
+name: Update YouTube channel stats
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch channel statistics
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone
+
+          api_key = os.environ.get("YOUTUBE_API_KEY")
+          if not api_key:
+              raise SystemExit("Missing repository secret: YOUTUBE_API_KEY")
+
+          params = urllib.parse.urlencode({
+              "part": "statistics",
+              "id": "UCRtU6qVhphgqwX0s4flsFdQ",
+              "key": api_key,
+          })
+          url = "https://www.googleapis.com/youtube/v3/channels?" + params
+          request = urllib.request.Request(url, headers={"Accept": "application/json"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              payload = json.load(response)
+
+          items = payload.get("items", [])
+          if not items:
+              raise SystemExit("YouTube API returned no channel data.")
+
+          stats = items[0].get("statistics", {})
+          if "viewCount" not in stats or "videoCount" not in stats:
+              raise SystemExit("YouTube API response is missing public statistics.")
+
+          result = {
+              "subscriberCount": stats.get("subscriberCount"),
+              "viewCount": stats["viewCount"],
+              "updatedAt": datetime.now(timezone.utc).isoformat(),
+          }
+          with open("youtube-stats.json", "w", encoding="utf-8") as file:
+              json.dump(result, file, ensure_ascii=False, indent=2)
+              file.write("\n")
+          PY
+
+      - name: Commit updated statistics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add youtube-stats.json
+          if git diff --cached --quiet; then
+            echo "Statistics have not changed."
+          else
+            git commit -m "Update YouTube channel statistics"
+            git push
+          fi
