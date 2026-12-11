@@ -292,6 +292,40 @@ main,.section,.hero,footer{width:100%;max-width:100%}
   .spec strong{max-width:100%;text-align:left}
   .social-grid{gap:8px}
 }
+
+/* Final responsive containment: let every section reflow instead of hiding overflow */
+*,*::before,*::after{min-width:0}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-width:320px}
+img,iframe,video,svg,canvas{max-width:100%}
+main,.section,.hero,header,footer{min-width:0}
+.wrap{width: min(1120px, calc(100% - 32px));margin-left:auto;margin-right:auto}
+.section .wrap,.section-head,.video-layout,.video-list,.featured-video,.video-frame,.latest-playlists,.latest-playlist,.setup-grid,.social-grid{min-width:0}
+.video-layout>* , .video-list>* , .latest-playlists>* , .setup-grid>* , .social-grid>*{min-width:0;max-width:100%}
+.video-frame iframe,.playlist-thumb iframe{display:block;width:100%;max-width:100%}
+.playlist-thumb{width:100%;min-width:0}
+h1,h2,h3,p,strong,span,a{overflow-wrap:anywhere}
+.spec{min-width:0}
+.spec span,.spec strong{min-width:0;max-width:100%}
+@media(max-width:900px){
+  .wrap{width:calc(100% - 36px)}
+  .video-layout{grid-template-columns:minmax(0,1fr)}
+  .video-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .latest-playlists{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 28px)}
+  .video-list,.latest-playlists,.setup-grid{grid-template-columns:minmax(0,1fr)}
+  .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec{flex-wrap:wrap}
+  .spec strong{text-align:left;max-width:100%}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 24px)}
+  .nav{gap:8px}
+  .navright{flex-shrink:0}
+}
+
 </style>
 </head>
 <body>
