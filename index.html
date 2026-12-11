@@ -326,10 +326,56 @@ h1,h2,h3,p,strong,span,a{overflow-wrap:anywhere}
   .navright{flex-shrink:0}
 }
 
+
+/* Refined navigation: desktop links, compact mobile drawer */
+header{z-index:100}
+.nav{position:relative;gap:20px}
+.menu{display:flex;position:static;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,22px);min-width:0;padding:0;background:transparent;border-radius:0;box-shadow:none}
+.menu a{position:relative;padding:10px 2px;font:600 12px "Space Grotesk","Noto Sans Sinhala",sans-serif;color:#444;white-space:nowrap;transition:color .2s ease}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:#111;transition:right .2s ease}
+.menu a:hover::after,.menu a.active::after{right:0}
+.menu a:hover,.menu a.active{background:transparent;color:#111}
+.hamb{display:none;flex:0 0 auto;border:1px solid #d8d8d8;border-radius:50%;width:40px;height:40px;place-content:center;gap:5px;padding:8px}
+.hamb span{width:20px;height:2px;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.hamb[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.hamb[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamb[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.navright{flex:0 0 auto}
+.menu a:focus-visible,.hamb:focus-visible,.theme-toggle:focus-visible,.subbtn:focus-visible{outline:2px solid #777;outline-offset:4px}
+body[data-theme="dark"] .menu a{color:#d0d0d0}
+body[data-theme="dark"] .menu a::after{background:#fff}
+body[data-theme="dark"] .menu a:hover,body[data-theme="dark"] .menu a.active{color:#fff}
+body[data-theme="dark"] .hamb{border-color:#555}
+@media(max-width:900px){
+  .nav{gap:12px}
+  .menu{gap:clamp(7px,1vw,12px)}
+  .menu a{font-size:11px}
+  .navright{gap:9px}
+  .subbtn{padding:10px 13px}
+}
+@media(max-width:760px){
+  .nav{justify-content:space-between}
+  .hamb{display:grid}
+  .menu{display:none;position:absolute;top:calc(100% + 9px);right:0;left:auto;width:min(300px,calc(100vw - 32px));max-height:min(70vh,460px);overflow-y:auto;align-items:stretch;gap:4px;padding:10px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;box-shadow:0 18px 45px #00000020}
+  .menu.open{display:grid}
+  .menu a{display:block;padding:13px 14px;font-size:13px;border-radius:9px;color:#222}
+  .menu a::after{display:none}
+  .menu a:hover,.menu a.active{background:#eee;color:#111}
+  body[data-theme="dark"] .menu{background:#1b1b1b;border-color:#383838}
+  body[data-theme="dark"] .menu a{color:#eee}
+  body[data-theme="dark"] .menu a:hover,body[data-theme="dark"] .menu a.active{background:#333;color:#fff}
+}
+@media(max-width:380px){
+  .navright{gap:6px}
+  .theme-toggle{width:34px;height:34px}
+  .subbtn{padding:9px 10px;font-size:10px}
+  .hamb{width:36px;height:36px}
+}
+
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home"><img src="https://unavatar.io/youtube/UCRtU6qVhphgqwX0s4flsFdQ" alt="NIRAA channel logo" onerror="this.style.display='none'"><span>NIRAA<small>PC & MOBILE GAMING</small></span></a><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button><a class="subbtn" href="https://www.youtube.com/@NIRAA?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a><button class="hamb" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div><nav class="menu" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About NIRAA</a><a href="#latest">Latest videos</a><a href="#games">Games</a><a href="#setup">PC setup</a><a href="#community">Community</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home"><img src="https://unavatar.io/youtube/UCRtU6qVhphgqwX0s4flsFdQ" alt="NIRAA channel logo" onerror="this.style.display='none'"><span>NIRAA<small>PC & MOBILE GAMING</small></span></a><nav class="menu" id="mainMenu" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#latest">Videos</a><a href="#games">Games</a><a href="#setup">PC Setup</a><a href="#community">Community</a></nav><div class="navright"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button><a class="subbtn" href="https://www.youtube.com/@NIRAA?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a><button class="hamb" aria-label="Open navigation" aria-expanded="false" aria-controls="mainMenu"><span></span><span></span><span></span></button></div></div></header>
 <nav class="dots" aria-label="Section navigation"><a href="#home" aria-label="Home" class="active"></a><a href="#about" aria-label="About"></a><a href="#latest" aria-label="Latest videos"></a><a href="#games" aria-label="Games"></a><a href="#setup" aria-label="PC setup"></a><a href="#community" aria-label="Community"></a></nav>
 <main>
 <section class="hero" id="home"><div class="clouds"></div><div class="hero-content"><div class="eyebrow">HEY THERE!</div><h1>I'M NIRAA</h1><p>Sinhala PC & Mobile Gameplays<br>Videos, live streams and more.</p><a class="btn" href="#latest">Explore latest videos ↓</a></div><div class="hero-avatar"><img src="https://unavatar.io/youtube/UCRtU6qVhphgqwX0s4flsFdQ" alt="NIRAA official YouTube channel logo" onerror="this.parentElement.style.display='none'"></div><div class="copyright">© <span class="year"></span> NIRAA.<br>All Rights Reserved.</div><div class="socials"><a href="https://www.youtube.com/@NIRAA" aria-label="YouTube" target="_blank" rel="noopener">▶</a><a href="https://www.instagram.com/official_niraa/" aria-label="Instagram" target="_blank" rel="noopener">◎</a><a href="https://www.tiktok.com/@officialniraa" aria-label="TikTok" target="_blank" rel="noopener">♪</a></div></section>
@@ -364,10 +410,13 @@ updateThemeButton();
 themeToggle.addEventListener('click',()=>{const dark=document.body.getAttribute('data-theme')==='dark';if(dark){document.body.removeAttribute('data-theme');localStorage.setItem('niraa-theme','light')}else{document.body.setAttribute('data-theme','dark');localStorage.setItem('niraa-theme','dark')}updateThemeButton();});
 document.querySelectorAll('.year').forEach(el=>el.textContent=new Date().getFullYear());
 const menu=document.querySelector('.menu'),hamb=document.querySelector('.hamb');
-hamb.addEventListener('click',()=>{const open=menu.classList.toggle('open');hamb.setAttribute('aria-expanded',String(open))});
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');hamb.setAttribute('aria-expanded','false')}));
-const sections=[...document.querySelectorAll('main section[id]')],dots=[...document.querySelectorAll('.dots a')];
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const index=sections.indexOf(e.target);dots.forEach((d,i)=>d.classList.toggle('active',i===index));}}),{rootMargin:'-35% 0px -45% 0px',threshold:0});
+function closeMenu(){menu.classList.remove('open');hamb.setAttribute('aria-expanded','false');hamb.setAttribute('aria-label','Open navigation')}
+hamb.addEventListener('click',()=>{const open=menu.classList.toggle('open');hamb.setAttribute('aria-expanded',String(open));hamb.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!hamb.contains(e.target))closeMenu()});
+const sections=[...document.querySelectorAll('main section[id]')],dots=[...document.querySelectorAll('.dots a')],menuLinks=[...menu.querySelectorAll('a')];
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const index=sections.indexOf(e.target);dots.forEach((d,i)=>d.classList.toggle('active',i===index));menuLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-35% 0px -45% 0px',threshold:0});
 sections.forEach(s=>io.observe(s));
 </script>
 </body></html>
