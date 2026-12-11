@@ -638,6 +638,75 @@ body[data-theme="dark"] .theme-toggle:hover{background:#45454d}
   .game-card{padding:10px}
 }
 
+
+/* Mobile compact scale refinement */
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  header{height:64px}
+  html{scroll-padding-top:64px}
+  .nav{width:calc(100% - 28px);gap:5px}
+  .brand{font-size:clamp(18px,4.8vw,23px);gap:5px}
+  .brand img{width:27px;height:27px}
+  .brand small{font-size:6px;margin-top:4px}
+  .navright{gap:5px}
+  .theme-toggle{width:38px;height:32px;flex-basis:38px}
+  .theme-toggle .theme-knob{width:24px;height:24px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(8px)}
+  .subbtn{min-height:32px;padding:7px 8px;font-size:8px}
+  .hamb{width:30px;height:32px;flex-basis:30px}
+  .hamb span{width:18px}
+  .hero{min-height:calc(100svh - 64px);padding:30px 12px 22px}
+  .hero-avatar{width:clamp(88px,25vw,116px);height:clamp(88px,25vw,116px);margin-bottom:13px}
+  .hero .eyebrow{font-size:13px}
+  .hero h1{font-size:clamp(36px,9.8vw,54px);letter-spacing:-1.3px}
+  .hero p{font-size:12px;line-height:1.5}
+  .hero .btn{margin-top:12px;padding:9px 12px;font-size:9px}
+  .copyright{margin-top:15px;font-size:8px}
+  .socials{margin-top:9px;gap:6px}
+  .socials a{width:29px;height:29px}
+  .socials a svg{width:15px;height:15px}
+  .section{padding:42px 0}
+  .section-head{margin-bottom:18px}
+  .section h2{font-size:clamp(25px,6.8vw,35px);line-height:1.08}
+  .tag{font-size:10px}
+  .lead{font-size:12px;line-height:1.55}
+  .stats{margin-top:20px;gap:5px}
+  .stat{padding:11px 4px}
+  .stat strong{font-size:clamp(16px,4.8vw,21px)}
+  .stat span{font-size:7px}
+  .video-layout{gap:11px}
+  .video-info{padding:14px}
+  .video-info h3{font-size:16px}
+  .video-info p,.video-item span{font-size:11px}
+  .video-item{padding:13px 14px}
+  .video-item strong{font-size:13px}
+  .game-grid{gap:7px}
+  .game-card{min-height:100px;padding:11px}
+  .game-card strong{font-size:clamp(14px,3.9vw,17px)}
+  .game-card small,.game-card span{font-size:9px}
+  .spec{padding:10px}
+  .spec span,.spec strong{font-size:9px}
+  .social-grid{gap:7px}
+  .social-card{min-height:94px;padding:10px 6px;font-size:11px;gap:6px}
+  .social-card .social-icon{width:30px;height:30px}
+  .social-card .social-icon svg{width:24px;height:24px}
+  .social-card span{font-size:9px}
+  footer{padding:16px 0;font-size:10px}
+  .dots{right:3px;gap:6px}
+  .dots a{width:5px;height:5px}
+}
+@media(max-width:390px){
+  .wrap{width:calc(100% - 26px)}
+  .brand{font-size:17px}
+  .brand img{width:25px;height:25px}
+  .brand small{font-size:5.5px}
+  .subbtn{font-size:7px;padding:7px 6px}
+  .theme-toggle{width:35px;flex-basis:35px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(5px)}
+  .hamb{width:27px;flex-basis:27px}
+  .hero h1{font-size:clamp(34px,9.5vw,48px)}
+}
+
 </style>
 </head>
 <body>
