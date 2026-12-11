@@ -231,6 +231,15 @@ body[data-theme="dark"] .latest-playlist-info>small,body[data-theme="dark"] .lat
 @media(max-width:700px){.latest-playlists{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:440px){.latest-playlists{grid-template-columns:1fr;max-width:360px}}
 
+
+
+/* Playlist cards: explicit readable text colours in both themes */
+body:not([data-theme="dark"]) .latest-playlist{background:#fff;color:#111;border-color:#d8d8d8}
+body:not([data-theme="dark"]) .latest-playlist-info strong{color:#111}
+body:not([data-theme="dark"]) .latest-playlist-info>small,body:not([data-theme="dark"]) .latest-playlist-info>span{color:#666}
+body[data-theme="dark"] .latest-playlist{background:#202020;color:#f5f5f5;border-color:#444}
+body[data-theme="dark"] .latest-playlist-info strong{color:#f5f5f5}
+body[data-theme="dark"] .latest-playlist-info>small,body[data-theme="dark"] .latest-playlist-info>span{color:#bdbdbd}
 </style>
 </head>
 <body>
