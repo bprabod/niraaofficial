@@ -479,6 +479,81 @@ body[data-theme="dark"] .theme-toggle:hover{background:#45454d}
 /* Consistent animated diagonal arrows for community cards and footer links */
 .link-arrow{width:14px;height:14px;display:inline-block;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .social-card:hover .link-arrow,.footlinks a:hover .link-arrow{transform:translate(2px,-2px)}
+
+/* Mobile-first fit and spacing pass */
+@media(max-width:760px){
+  .wrap{width:calc(100% - 28px)}
+  header{height:72px}
+  .nav{gap:8px}
+  .brand{gap:7px;font-size:clamp(20px,5vw,27px);letter-spacing:-1px;white-space:nowrap}
+  .brand img{width:34px;height:34px}
+  .brand small{font-size:8px;margin-top:6px;letter-spacing:0}
+  .navright{gap:7px;flex:0 0 auto}
+  .theme-toggle{width:46px;height:34px;flex-basis:46px;padding:0 5px}
+  .theme-toggle .theme-sun,.theme-toggle .theme-moon{width:13px;height:13px;flex-basis:13px;font-size:12px}
+  .theme-toggle .theme-knob{width:26px;height:26px;top:3px;left:3px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(12px)}
+  .subbtn{padding:9px 10px;font-size:10px;gap:5px;white-space:nowrap}
+  .hamb{width:34px;height:34px;padding:6px;flex:0 0 34px}
+  .hamb span{width:20px;height:2px}
+  .menu{top:calc(100% + 6px);right:0;width:min(280px,calc(100vw - 24px))}
+  .hero{min-height:calc(100svh - 72px);padding:44px 14px 26px;gap:0;justify-content:center}
+  .hero-avatar{width:clamp(104px,30vw,138px);height:clamp(104px,30vw,138px);margin:0 auto 18px}
+  .hero-content{margin:0;max-width:100%}
+  .hero .eyebrow{font-size:15px}
+  .hero h1{font-size:clamp(42px,12vw,64px);letter-spacing:-1.8px;line-height:1}
+  .hero p{font-size:14px;line-height:1.55}
+  .hero .btn{margin-top:15px;padding:11px 16px;font-size:11px}
+  .hero:before{font-size:clamp(48px,13vw,100px);white-space:normal;text-align:center;padding:0 12px}
+  .copyright{position:static;left:auto;bottom:auto;text-align:center;font-size:10px;margin-top:26px;order:3}
+  .socials{position:static;right:auto;bottom:auto;justify-content:center;gap:8px;margin-top:13px;order:4}
+  .socials a{width:34px;height:34px}
+  .section{padding:54px 0}
+  .section-head{margin-bottom:24px;padding:0 2px}
+  .section h2{font-size:clamp(29px,8vw,40px);line-height:1.08;letter-spacing:-1px}
+  .lead{font-size:13px;line-height:1.7}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .stat{padding:14px 6px}
+  .stat strong{font-size:clamp(19px,6vw,25px)}
+  .stat span{font-size:8px;letter-spacing:.04em}
+  .video-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .video-list{grid-template-columns:minmax(0,1fr)}
+  .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .game-card{padding:15px;min-height:125px}
+  .game-card strong{font-size:clamp(16px,4.5vw,21px)}
+  .setup-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+  .spec{padding:13px 14px;flex-direction:row;align-items:center;gap:10px}
+  .spec span{font-size:11px}
+  .spec strong{font-size:11px;text-align:right;max-width:62%}
+  .social-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .social-card{min-height:116px;padding:14px 8px;font-size:13px}
+  .foot{gap:10px}
+  .footlinks{justify-content:center;flex-wrap:wrap;gap:10px 14px}
+  .dots{right:5px;gap:8px}
+  .dots a{width:7px;height:7px}
+}
+@media(max-width:390px){
+  .wrap{width:calc(100% - 22px)}
+  .brand{font-size:19px;gap:5px}
+  .brand img{width:30px;height:30px}
+  .brand small{font-size:7px}
+  .navright{gap:5px}
+  .theme-toggle{width:40px;flex-basis:40px}
+  body[data-theme="dark"] .theme-toggle .theme-knob{transform:translateX(6px)}
+  .subbtn{padding:8px 8px;font-size:9px}
+  .hamb{width:30px;height:32px;flex-basis:30px}
+  .game-card{padding:12px;min-height:116px}
+  .game-card strong{font-size:16px}
+  .stats{gap:5px}
+  .stat span{font-size:7px}
+}
+@media(max-width:340px){
+  .brand small{display:none}
+  .subbtn{font-size:8px;padding:8px 6px}
+  .theme-toggle{width:36px;flex-basis:36px}
+  .hero h1{font-size:40px}
+}
+
 </style>
 </head>
 <body>
