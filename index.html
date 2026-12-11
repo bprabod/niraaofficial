@@ -109,6 +109,37 @@ body[data-theme="dark"] .games{
     linear-gradient(180deg,#111 0%,#050505 100%);
 }
 
+/* Stronger NIRAA logo energy effect */
+.hero-avatar{
+  background:radial-gradient(circle,#e31b2333 0%,#e31b2315 48%,transparent 72%);
+  filter:drop-shadow(0 0 12px #e31b2366);
+}
+.hero-avatar img{
+  filter:drop-shadow(0 0 8px #ffffff70) drop-shadow(0 0 18px #e31b23a8);
+}
+.hero-avatar:before{
+  inset:-13px;
+  border:3px dashed #ff2633;
+  box-shadow:0 0 10px #ff2633,0 0 24px #e31b23aa,inset 0 0 10px #e31b2355;
+  animation:gamingRingSpin 9s linear infinite,logoEnergyPulse 2.4s ease-in-out infinite;
+}
+.hero-avatar:after{
+  inset:-24px;
+  border:3px solid transparent;
+  border-top-color:#fff;
+  border-right-color:#ff2633;
+  border-bottom-color:#ff263366;
+  filter:drop-shadow(0 0 7px #ff2633) drop-shadow(0 0 16px #e31b2388);
+  animation:gamingRingSpin 5s linear infinite reverse;
+}
+@keyframes logoEnergyPulse{
+  0%,100%{box-shadow:0 0 8px #ff2633,0 0 18px #e31b2388,inset 0 0 8px #e31b2344}
+  50%{box-shadow:0 0 16px #ff2633,0 0 34px #e31b23cc,inset 0 0 14px #e31b2377}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-avatar:before,.hero-avatar:after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
