@@ -103,6 +103,58 @@ body[data-theme="dark"] .games{background:radial-gradient(ellipse at 50% 0%,#fff
 }
 @media(prefers-reduced-motion:reduce){.hero-avatar{animation:none!important}}
 
+
+/* Slightly tighter overall UI scale */
+:root{--max:1120px}
+body{font-size:15px}
+header{height:80px}
+html{scroll-padding-top:80px}
+.brand{font-size:31px}
+.brand img{width:44px;height:44px}
+.navright{gap:18px}
+.subbtn,.btn{padding:11px 18px;font-size:12px}
+.hero{min-height:max(620px,calc(100svh - 80px));padding-top:68px;padding-bottom:105px}
+.hero-avatar{width:160px;height:160px;margin-bottom:20px}
+.eyebrow{font-size:clamp(15px,1.8vw,22px)}
+.hero h1{font-size:clamp(50px,7vw,82px)}
+.hero p{font-size:15px}
+.section{padding:84px 0}
+.section-head{margin-bottom:32px}
+.section h2{font-size:clamp(34px,5.2vw,58px)}
+.lead{font-size:14px;line-height:1.75}
+.stats{margin-top:28px}
+.stat{padding:19px 13px}
+.stat strong{font-size:27px}
+.video-layout{gap:22px}
+.video-info{padding:19px}
+.video-info h3{font-size:19px}
+.video-item{padding:16px 18px}
+.video-item strong{font-size:15px}
+.game-grid{gap:14px}
+.game-card{padding:22px;min-height:142px}
+.game-card strong{font-size:21px}
+.setup-grid{max-width:810px}
+.spec{padding:15px 18px}
+.social-grid{max-width:860px;margin-top:26px}
+.social-card{padding:18px 12px}
+footer{padding:21px 0}
+@media(max-width:760px){
+  header{height:72px}
+  html{scroll-padding-top:72px}
+  .brand{font-size:27px}
+  .hero{min-height:calc(100svh - 72px);padding:82px 18px 100px}
+  .hero-avatar{width:138px;height:138px;margin-bottom:18px}
+  .hero-content{margin-top:-70px}
+  .section{padding:66px 0}
+  .section h2{font-size:clamp(30px,7vw,44px)}
+  .video-layout{gap:18px}
+  .game-card{padding:19px;min-height:130px}
+}
+@media(max-width:430px){
+  .wrap{width:calc(100% - 30px)}
+  .hero-avatar{width:128px;height:128px}
+  .section{padding:58px 0}
+}
 </style>
 </head>
 <body>
