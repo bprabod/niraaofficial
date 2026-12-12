@@ -107,7 +107,7 @@ jobs:
           }
           with open("youtube-stats.json", "w", encoding="utf-8") as file:
               json.dump(result, file, ensure_ascii=False, indent=2)
-              file.write("\\n")
+              file.write("\n")
           PY
 
       - name: Commit updated statistics and uploads
