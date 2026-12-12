@@ -32,8 +32,13 @@ jobs:
 
           def fetch_json(url):
               request = urllib.request.Request(url, headers={"Accept": "application/json"})
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  return json.load(response)
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except Exception as error:
+                  # API failures must not prevent RSS upload titles/dates from publishing.
+                  print("YouTube API metrics unavailable:", error)
+                  return {}
 
           # RSS provides the latest titles, IDs, links and publish dates without an API key.
           rss_url = "https://www.youtube.com/feeds/videos.xml?" + urllib.parse.urlencode({"channel_id": CHANNEL_ID})
