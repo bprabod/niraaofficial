@@ -865,7 +865,7 @@ body[data-theme="dark"] .theme-toggle:hover{background:#45454d}
 <a href="https://www.tiktok.com/@officialniraa" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.2a5.7 5.7 0 0 1-3.5-4.8V1h-4v15.1a2.8 2.8 0 1 1-2.8-2.8c.4 0 .8.1 1.1.2v-4.1a7 7 0 1 0 5.7 6.9V8.6a9.6 9.6 0 0 0 5.6 1.8v-4a5.7 5.7 0 0 1-2.1-.2Z"/></svg></a>
 </div></section>
 <section class="section about" id="about"><div class="wrap"><div class="section-head"><div class="tag">GET TO KNOW THE CHANNEL</div><h2>WELCOME TO NIRAA'S WORLD</h2><p class="lead">Hey, I'm NIRAA. This channel is all about PC and Mobile gameplays. Watch Sinhala gaming videos, follow ongoing series and join the community.</p><div class="stats"><div class="stat"><strong id="channelSubscribers" aria-live="polite">Loading…</strong><span>Subscribers</span></div><div class="stat"><strong id="channelViews" aria-live="polite">Loading…</strong><span>Total Views</span></div><div class="stat"><strong>PC + Mobile</strong><span>Gaming content</span></div></div><p id="channelStatsUpdated" style="font-size:10px;color:#8a8893;margin-top:12px">YouTube channel stats refresh automatically about every 30 minutes.</p><a class="btn purple" href="https://www.youtube.com/@NIRAA" target="_blank" rel="noopener">Visit the YouTube channel ↗</a></div></div></section>
-<section class="section latest" id="latest"><div class="wrap"><div class="section-head"><div class="tag">FRESH FROM YOUTUBE</div><h2>LATEST VIDEOS</h2><p class="lead">Recent uploads from NIRAA's channel. Open YouTube to watch the full videos.</p></div><div class="video-layout"><article class="featured-video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UURtU6qVhphgqwX0s4flsFdQ" title="NIRAA — Latest Uploads" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><small>Latest upload · Auto-updating</small><h3>Latest video from NIRAA</h3><p>The channel uploads playlist starts with the newest video.</p><a class="btn purple" href="https://www.youtube.com/playlist?list=UURtU6qVhphgqwX0s4flsFdQ" target="_blank" rel="noopener">Watch latest on YouTube ↗</a></div></article><div class="video-list"><a class="video-item" href="https://www.youtube.com/@NIRAA/videos" target="_blank" rel="noopener"><small>GTA VI · Recent upload</small><strong>ජේසන්ට දැන් සනීපයි 😉</strong><span>33:46 · About 1.1K views when checked</span></a><a class="video-item" href="https://www.youtube.com/@NIRAA/videos" target="_blank" rel="noopener"><small>GTA VI · Recent upload</small><strong>ගෙවල් වලට හොරෙන් පැනලා වාහන ඉස්සුවා 😁</strong><span>28:27 · About 1.5K views when checked</span></a><a class="video-item" href="https://www.youtube.com/@NIRAA/videos" target="_blank" rel="noopener"><small>GTA VI · Recent upload</small><strong>දූවිලි කාගෙන රේස් පදින්න ගියා 😎🔥</strong><span>21:11 · About 1.8K views when checked</span></a><a class="video-item" href="https://www.youtube.com/@NIRAA/videos" target="_blank" rel="noopener"><small>GTA VI · Recent upload</small><strong>Jasonගෙ යාලුවෙක් left උනා 🥲</strong><span>38:33 · About 1.5K views when checked</span></a><a class="btn purple" href="https://www.youtube.com/@NIRAA/videos" target="_blank" rel="noopener" style="justify-self:start">See all videos ↗</a></div></div></div></section>
+<section class="section latest" id="latest"><div class="wrap"><div class="section-head"><div class="tag">FRESH FROM YOUTUBE</div><h2>LATEST VIDEOS</h2><p class="lead">Recent uploads from NIRAA's channel. Open YouTube to watch the full videos.</p></div><div class="video-layout"><article class="featured-video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UURtU6qVhphgqwX0s4flsFdQ" title="NIRAA — Latest Uploads" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="video-info"><small>Latest upload · Auto-updating</small><h3>Latest video from NIRAA</h3><p>The channel uploads playlist starts with the newest video.</p><a class="btn purple" href="https://www.youtube.com/playlist?list=UURtU6qVhphgqwX0s4flsFdQ" target="_blank" rel="noopener">Watch latest on YouTube ↗</a></div></article><div class="video-list" id="recentUploads" aria-live="polite"><div class="video-item"><small>RECENT UPLOADS</small><strong>Loading latest videos…</strong><span>Fetching the newest uploads from NIRAA.</span></div><a class="btn purple" href="https://www.youtube.com/@NIRAA/videos" target="_blank" rel="noopener" style="justify-self:start">See all videos ↗</a></div></div></div></section>
 <section class="section games" id="games"><div class="wrap"><div class="section-head"><div class="tag">LATEST PLAYLISTS</div><h2>GAMES & SERIES</h2><p class="lead">Catch up with the latest NIRAA gameplay series.</p></div>
 <div class="latest-playlists">
 <a class="latest-playlist" href="https://www.youtube.com/playlist?list=PLS38C-VfkB7s" target="_blank" rel="noopener">
@@ -929,6 +929,64 @@ async function loadChannelStats(){
   }
 }
 loadChannelStats();
+
+function formatVideoDuration(value){
+  const match=(value||'').match(/^PT(?:(\\d+)H)?(?:(\\d+)M)?(?:(\\d+)S)?$/);
+  if(!match)return '';
+  const hours=Number(match[1]||0),minutes=Number(match[2]||0),seconds=Number(match[3]||0);
+  return hours ? hours+':'+String(minutes).padStart(2,'0')+':'+String(seconds).padStart(2,'0') : minutes+':'+String(seconds).padStart(2,'0');
+}
+function formatVideoViews(value){
+  if(value===null||value===undefined)return '';
+  return new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(Number(value))+' views';
+}
+async function loadRecentUploads(){
+  const list=document.getElementById('recentUploads');
+  if(!list)return;
+  const allVideosLink=list.querySelector('.btn');
+  try{
+    const response=await fetch('./youtube-stats.json?uploads='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error('Recent uploads unavailable');
+    const data=await response.json();
+    const videos=Array.isArray(data.recentUploads)?data.recentUploads:[];
+    if(!videos.length)throw new Error('No recent uploads have been published to the data file yet.');
+    list.replaceChildren();
+    videos.slice(0,4).forEach(video=>{
+      const link=document.createElement('a');
+      link.className='video-item';
+      link.href='https://www.youtube.com/watch?v='+encodeURIComponent(video.videoId);
+      link.target='_blank';
+      link.rel='noopener';
+      const label=document.createElement('small');
+      label.textContent='LATEST UPLOAD';
+      const title=document.createElement('strong');
+      title.textContent=video.title||'NIRAA upload';
+      const meta=document.createElement('span');
+      const parts=[formatVideoDuration(video.duration),formatVideoViews(video.viewCount)];
+      if(video.publishedAt){
+        const date=new Date(video.publishedAt);
+        if(!Number.isNaN(date.getTime()))parts.push(date.toLocaleDateString());
+      }
+      meta.textContent=parts.filter(Boolean).join(' · ')||'Watch on YouTube';
+      link.append(label,title,meta);
+      list.append(link);
+    });
+    if(allVideosLink)list.append(allVideosLink);
+  }catch(error){
+    const fallback=document.createElement('div');
+    fallback.className='video-item';
+    const label=document.createElement('small');
+    label.textContent='RECENT UPLOADS';
+    const title=document.createElement('strong');
+    title.textContent='Latest uploads will appear here';
+    const detail=document.createElement('span');
+    detail.textContent='YouTube data will show after the API workflow runs successfully.';
+    fallback.append(label,title,detail);
+    list.replaceChildren(fallback);
+    if(allVideosLink)list.append(allVideosLink);
+  }
+}
+loadRecentUploads();
 
 const menu=document.querySelector('.menu'),hamb=document.querySelector('.hamb');
 function closeMenu(){menu.classList.remove('open');hamb.setAttribute('aria-expanded','false');hamb.setAttribute('aria-label','Open navigation')}
