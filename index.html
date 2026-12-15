@@ -852,6 +852,25 @@ body[data-theme="dark"] .theme-toggle:hover{background:#45454d}
     color:#fff;
   }
 }
+
+/* Desktop 100% viewport fit: keep hero copyright and social links visible */
+@media (min-width:761px){
+  .hero{
+    min-height:calc(100svh - 80px);
+    min-height:calc(100vh - 80px);
+    box-sizing:border-box;
+    padding:32px 24px 76px;
+  }
+  .hero-avatar{
+    width:clamp(130px,15vw,180px);
+    height:clamp(130px,15vw,180px);
+    margin-bottom:18px;
+  }
+  .hero-content{margin-top:0}
+  .copyright{bottom:18px;left:24px}
+  .socials{bottom:18px;right:24px}
+}
+
 </style>
 </head>
 <body>
